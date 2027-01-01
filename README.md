@@ -66,10 +66,10 @@
 
 1. **普通 Git 文件限制**：GitHub 会**拒绝超过 100 MiB 的单文件**推送到普通 Git 仓库（官方同时建议单文件保持在 50 MiB 以下），见 [About large files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
    - 本工程未压缩为 **2,179,998,099 字节（约 2.03 GiB）**，远超 100 MiB，因此**不能直接放进普通 Git 提交**，也不依赖 Git LFS 配额。
-2. **Releases 附件限制**：GitHub 官方规定每个 Release 二进制附件上限为 **2 GiB**（2,147,483,648 字节），Release 总存储和下载流量不限，见 [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)。
+2. **Releases 附件限制**：GitHub 官方规定每个 Release 二进制附件必须**小于 2 GiB**（2,147,483,648 字节），Release 总存储和下载流量不限，见 [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)。
 3. **打包与分卷规则**：
    - 使用 **7-Zip 无损 7z（LZMA2）** 压缩 `V19_Full` 目录（其中含 `19_Campus.blend`、本说明、许可文件与第三方清单）。
-   - 若单个 `.7z` ≤ 2 GiB，直接上传单个附件；若超过 2 GiB，则使用 **7-Zip 无损分卷，每卷 1,800 MiB（1,800 MiB = 1,887,436,800 字节）**，上传全部分卷（`.7z.001`、`.7z.002`…）。
+   - 若单个 `.7z` 小于 2 GiB，直接上传单个附件；若不小于 2 GiB（超限），则使用 **7-Zip 无损分卷，每卷 1,800 MiB（1,800 MiB = 1,887,436,800 字节）**，上传全部分卷（`.7z.001`、`.7z.002`…）。
 
 ## 六、下载与解压步骤
 
