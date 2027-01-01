@@ -1,0 +1,5 @@
+*.blend
+*.blend1
+*.7z
+*.7z.*
+__pycache__/
